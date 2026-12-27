@@ -42,6 +42,17 @@ claude mcp add lisbon-rebooking -- uv run server.py --agent rebooking
 
 Add only one agent's server at a time, so that no agent can both book homes and issue refunds.
 
+## Add your API key
+
+The tools don't need a key yet. When a later step does, keep it in `.env`, which Git ignores:
+
+```sh
+cp .env.example .env                       # then add your key to .env
+uv run --env-file .env check_key.py        # checks the key loads, without showing it
+```
+
+Never put a key in the code, this README, a prompt or `.env.example`.
+
 ## Key Claude Code instruction
 
 > Build the six booking tools with FastMCP. Make home search use the Lisbon Open Listings Export,
