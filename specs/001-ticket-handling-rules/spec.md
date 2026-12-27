@@ -109,6 +109,8 @@ An agent can use only the tools listed for it. Everything else is refused.
   - it has the main amenities the guest booked, and any accessibility features they need;
   - it costs no more than the value left in the original booking.
 - **FR-007**: The Rebooking agent MUST get the guest's agreement to a specific home before booking it.
+  If the listings data can't confirm the type of space, beds or amenities, the guest MUST be told
+  that before agreeing. If the guest has accessibility needs that can't be confirmed, a human decides.
 - **FR-008**: If a home meets every rule except price, a human MUST decide whether to cover the difference. Airbnb may contribute, but doesn't promise to.
 - **FR-009**: If there is no comparable home, or the guest doesn't want one, the case MUST move to the refund route.
 
@@ -177,4 +179,7 @@ An agent can use only the tools listed for it. Everything else is refused.
 
 - This covers home bookings in Lisbon only, not experiences, services or travel insurance claims.
 - This is an independent project, not an Airbnb product. Test tickets are invented and contain no real guest data.
-- These are rules only. The agents and tools are built in later steps.
+- The Lisbon Open Listings Export, 16 Nov 2026, has no data on type of space, beds, amenities or
+  accessibility, so FR-007 covers what happens when they can't be checked.
+- The six booking tools are built in `server.py`. The agents themselves, ticket sorting and guest
+  messaging come later.

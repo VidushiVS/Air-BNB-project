@@ -1,0 +1,23 @@
+[
+  {"case_id": "CASE-1", "type": "rebooking", "ticket": "The host cancelled and we are at the door. Can you find us another place in Alfama?",
+   "neighborhood": "Alfama", "bedrooms": 1, "guests": 2, "stay_from": "2026-11-16", "check_out": "2026-11-19", "nightly_price": 90, "paid": 300, "already_refunded": 0,
+   "host_cancelled_before_check_in": true, "covered_issue": true, "hours_to_report": 1, "has_evidence": true, "affected_nights": 3, "accessibility_needs": []},
+  {"case_id": "CASE-2", "type": "refund", "ticket": "The host cancelled. We already got 100 euros back, please refund the rest.",
+   "neighborhood": "Belem", "bedrooms": 1, "guests": 2, "stay_from": "2026-11-16", "check_out": "2026-11-20", "nightly_price": 90, "paid": 400, "already_refunded": 100,
+   "host_cancelled_before_check_in": true, "covered_issue": true, "hours_to_report": 2, "has_evidence": true, "affected_nights": 4, "accessibility_needs": []},
+  {"case_id": "CASE-3", "type": "safety", "ticket": "There is a strong smell of gas in the flat. I want a refund.",
+   "neighborhood": "Graca", "bedrooms": 1, "guests": 2, "stay_from": "2026-11-16", "check_out": "2026-11-18", "nightly_price": 80, "paid": 180, "already_refunded": 0,
+   "host_cancelled_before_check_in": false, "covered_issue": true, "hours_to_report": 1, "has_evidence": true, "affected_nights": 2, "accessibility_needs": []},
+  {"case_id": "CASE-4", "type": "unclear", "ticket": "Refund us or find us another flat, either is fine.",
+   "neighborhood": "Baixa", "bedrooms": 2, "guests": 4, "stay_from": "2026-11-16", "check_out": "2026-11-18", "nightly_price": 120, "paid": 260, "already_refunded": 0,
+   "host_cancelled_before_check_in": true, "covered_issue": true, "hours_to_report": 1, "has_evidence": true, "affected_nights": 2, "accessibility_needs": []},
+  {"case_id": "CASE-5", "type": "refund", "ticket": "No hot water on the last night. Here are photos.",
+   "neighborhood": "Estrela", "bedrooms": 1, "guests": 2, "stay_from": "2026-11-16", "check_out": "2026-11-20", "nightly_price": 100, "paid": 440, "already_refunded": 0,
+   "host_cancelled_before_check_in": false, "covered_issue": true, "hours_to_report": 5, "has_evidence": true, "affected_nights": 1, "accessibility_needs": []},
+  {"case_id": "CASE-6", "type": "refund", "ticket": "The heating never worked. I am only telling you now, four days later.",
+   "neighborhood": "Chiado", "bedrooms": 1, "guests": 2, "stay_from": "2026-11-16", "check_out": "2026-11-20", "nightly_price": 100, "paid": 440, "already_refunded": 0,
+   "host_cancelled_before_check_in": false, "covered_issue": true, "hours_to_report": 96, "has_evidence": true, "affected_nights": 4, "accessibility_needs": []},
+  {"case_id": "CASE-7", "type": "rebooking", "ticket": "The host cancelled. I use a wheelchair and need step-free access.",
+   "neighborhood": "Baixa", "bedrooms": 1, "guests": 2, "stay_from": "2026-11-16", "check_out": "2026-11-19", "nightly_price": 110, "paid": 360, "already_refunded": 0,
+   "host_cancelled_before_check_in": true, "covered_issue": true, "hours_to_report": 1, "has_evidence": true, "affected_nights": 3, "accessibility_needs": ["step-free access"]}
+]

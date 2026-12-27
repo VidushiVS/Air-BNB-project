@@ -1,7 +1,18 @@
 [project]
 name = "air-bnb-project"
 version = "0.1.0"
-description = "Add your description here"
+description = "Booking tools for a team of agents helping stranded guests in Lisbon"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "fastmcp>=4.2.11",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

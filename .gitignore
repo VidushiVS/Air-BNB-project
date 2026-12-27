@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+
+# Case history created when the tools run
+state/
+
+# Real tickets hold guests' names and messages
+*Guest_Tickets*.csv
