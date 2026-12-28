@@ -6,7 +6,9 @@ Lisbon.
 - **Rules:** [the spec](specs/001-ticket-handling-rules/spec.md) and
   [the project principles](.specify/memory/constitution.md)
 - **Tools:** [server.py](server.py), built with FastMCP
-- **Rule checks, listings and case history:** [support.py](support.py)
+- **Agent team:** [team.py](team.py), built with langgraph-supervisor
+- **Ticket runner:** [run_tickets.py](run_tickets.py)
+- **Rule checks, tickets, listings and case history:** [support.py](support.py)
 - **Homes:** the Lisbon Open Listings Export, 16 Nov 2026, with 450 homes
 
 ## The six tools
@@ -23,7 +25,47 @@ Lisbon.
 The four tools that search, book or refund refuse to run on a safety or unclear case until a named
 human releases it. That check is in the code, not only in the descriptions.
 
-## Run it
+## The agent team
+
+| Agent | Job | Tools |
+| --- | --- | --- |
+| Triage (supervisor) | Reads the guest's message first and picks one specialist | Handoffs only |
+| Rebooking | Finds comparable homes to offer | `get_booking`, `search_homes`, `book_home`, `hand_to_human` |
+| Refund | Works out and issues the refund | `get_booking`, `calculate_refund`, `issue_refund`, `hand_to_human` |
+| Safety | Alerts a human straight away | `get_booking`, `hand_to_human` |
+
+Each specialist gets its tools from its own MCP server through langchain-mcp-adapters. These rules are
+checked in code, so they hold even if the model gets something wrong:
+
+- **Safety beats `guest_requested`.** If triage says there's danger, or the message contains a danger
+  word such as "bleeding", the ticket goes to safety. The report shows when this overruled triage.
+- **Hidden columns stay hidden.** `expected_outcome` and guest names are never loaded.
+- **No invented agreement.** Guests can't reply during a run, so homes are offered but never booked.
+- **One ticket at a time.** An agent can't act on another guest's case.
+- **Nothing is dropped.** If an agent stops early, the case goes to a human.
+
+## Run the 60 tickets
+
+1. Put your tickets CSV in `data/`. Git ignores it, because it contains guest names.
+2. Copy `.env.example` to `.env` and add your OpenRouter key after `OPENROUTER_API_KEY=`.
+3. Run:
+
+```sh
+uv run check_key.py                    # checks the key loads, without showing it
+uv run run_tickets.py --limit 3        # try three tickets first
+uv run run_tickets.py                  # do the rest
+```
+
+Results are saved to `results/ticket_report.md`. The run needs roughly 250 model requests. OpenRouter's
+free models allow 50 a day, or 1,000 a day once you've bought $10 of credits. If you hit the limit, run
+the last command again the next day and it carries on from where it stopped.
+
+The default model is `z-ai/glm-5.3:free`. Free models change often, so if it stops working, pick
+another one that supports tools and add `OPENROUTER_MODEL=its-name:free` to `.env`.
+
+Free model providers may keep what they're sent, and guest messages are part of that.
+
+## Other commands
 
 You need [uv](https://docs.astral.sh/uv/).
 
@@ -42,22 +84,19 @@ claude mcp add lisbon-rebooking -- uv run server.py --agent rebooking
 
 Add only one agent's server at a time, so that no agent can both book homes and issue refunds.
 
-## Add your API key
+## Keep your API key safe
 
-The tools don't need a key yet. When a later step does, keep it in `.env`, which Git ignores:
-
-```sh
-cp .env.example .env                       # then add your key to .env
-uv run --env-file .env check_key.py        # checks the key loads, without showing it
-```
-
-Never put a key in the code, this README, a prompt or `.env.example`.
+Keep it only in `.env`, which Git ignores. Never put a key in the code, this README, a prompt or `.env.example`.
 
 ## Key Claude Code instruction
 
 > Build the six booking tools with FastMCP. Make home search use the Lisbon Open Listings Export,
 > 16 Nov 2026. Describe each tool using the ticket handling rules. Safety cases go to a human before
 > any money or booking tool can run.
+
+> Build a LangGraph agent team using langgraph-supervisor: one triage agent and three specialists for
+> rebooking, refund and safety. Safety signs in the message beat whatever guest_requested says. Do not
+> let the agents read the expected_outcome column.
 
 ## Comparing a tool description with the rules
 
@@ -85,8 +124,10 @@ rest, because the export doesn't have the data. Saying so is safer than letting 
 ## Limits
 
 - Bookings and refunds are simulated. Nothing contacts Airbnb or moves money.
-- The cases in `data/cases.json` are invented, and their types are already set. Sorting new tickets
-  isn't built yet.
+- The cases in `data/cases.json` are invented examples for the tests.
+- The danger-word list was written after reading these 60 tickets, so catching all of their safety cases
+  doesn't show how well it would do on new ones.
+- Nothing is sent to guests or to a real support desk. A handover is a record in the case history.
 - The code can't prove that a guest really agreed, or that a reviewer is who they say they are. An
   agent with access to a terminal could run `review.py`, so don't give it one.
 - Prices are nightly rates from the export and may leave out fees.

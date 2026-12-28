@@ -5,7 +5,12 @@ description = "Booking tools for a team of agents helping stranded guests in Lis
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "fastmcp>=4.2.11",
+    "fastmcp>=3,<4",
+    "langchain-mcp-adapters>=0.3.2",
+    "langchain-openrouter>=0.3.1",
+    "langgraph>=1.3.6",
+    "langgraph-supervisor>=0.0.31",
+    "python-dotenv>=1.2.5",
 ]
 
 [dependency-groups]
@@ -16,3 +21,5 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+# langgraph-supervisor still uses this function, so the team does too.
+filterwarnings = ["ignore:create_react_agent has been moved"]

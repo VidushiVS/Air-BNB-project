@@ -7,4 +7,4 @@ __pycache__/
 state/
 
 # Real tickets hold guests' names and messages
-*Guest_Tickets*.csv
+*[Gg]uest_[Tt]ickets*.csv

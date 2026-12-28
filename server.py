@@ -5,6 +5,7 @@ The rules come from specs/001-ticket-handling-rules/spec.md.
 """
 
 import argparse
+import json
 from typing import Annotated, Literal
 
 from fastmcp import FastMCP
@@ -127,6 +128,9 @@ def search_homes(
             elif problems == ["costs more than the value left"]:
                 over_budget += 1
         homes.sort(key=lambda home: home["total_price"])
+        cheapest = ", ".join(home["listing_id"] for home in homes[:3])
+        found = {"area": area, "count": len(homes), "over_budget": over_budget, "homes": cheapest}
+        case.record(agent, "searched", json.dumps(found))
 
         if homes:
             next_step = "Offer these to the guest and get their agreement to one home."
@@ -177,6 +181,10 @@ def book_home(
         ).fetchone()
         if taken:
             return refuse(case, "book_home", f"{listing_id} was just booked for another guest.")
+        replies = case.facts.get("guest_replies")
+        if replies is not None and guest_agreement not in replies:
+            reason = "The guest hasn't replied yet. Offer the home and wait for their answer."
+            return refuse(case, "book_home", reason)
         if case.facts["accessibility_needs"]:
             reason = "The export can't confirm the guest's accessibility needs."
             return refuse(case, "book_home", reason, "vulnerable_guest")
@@ -311,4 +319,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run the booking tools for one agent.")
     parser.add_argument("--agent", required=True, choices=ALLOWED_TOOLS)
     use_agent(parser.parse_args().agent)
-    mcp.run()
+    mcp.run(show_banner=False)

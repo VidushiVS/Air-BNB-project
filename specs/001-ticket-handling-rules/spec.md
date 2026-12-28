@@ -73,7 +73,7 @@ Checked in this order. The first match decides.
 
 | Order | Type | What it covers | Goes to |
 | --- | --- | --- | --- |
-| 1 | Safety | Break-ins, threats, violence, injury, fire, gas, hidden cameras, or a guest who feels unsafe | Safety agent, then a human |
+| 1 | Safety | Break-ins, threats, violence, injury, fire, gas, hidden cameras, a guest who feels unsafe, a medical problem, a child alone, or a vulnerable person with nowhere safe to wait | Safety agent, then a human |
 | 2 | Unclear | Both rebooking and refund, neither, or not enough detail | A human |
 | 3 | Rebooking | Host cancelled, no access, or unusable home, and the guest wants somewhere to stay | Rebooking agent |
 | 4 | Refund | The guest wants money back and doesn't need a new home | Refund agent |
@@ -94,6 +94,11 @@ An agent can use only the tools listed for it. Everything else is refused.
 **Sorting and access**
 
 - **FR-001**: The system MUST give every ticket exactly one current type, using the order above.
+  Triage sends every ticket to rebooking, refund or safety. If the request is unclear, that
+  specialist hands it to a human.
+- **FR-001a**: Signs of danger in the guest's message MUST outrank `guest_requested`. This MUST be
+  checked in code as well as by the triage agent.
+- **FR-001b**: No agent or tool may read `expected_outcome` or guest names.
 - **FR-002**: The system MUST refuse any tool that isn't on the calling agent's allowed list.
 - **FR-003**: The system MUST block all booking and refund tools on safety and unclear cases until a named human has reviewed the case and released it.
 - **FR-004**: Agents MUST NOT be able to record a human review or release a case themselves.
@@ -110,7 +115,8 @@ An agent can use only the tools listed for it. Everything else is refused.
   - it costs no more than the value left in the original booking.
 - **FR-007**: The Rebooking agent MUST get the guest's agreement to a specific home before booking it.
   If the listings data can't confirm the type of space, beds or amenities, the guest MUST be told
-  that before agreeing. If the guest has accessibility needs that can't be confirmed, a human decides.
+  that before agreeing. An agent MUST NOT write the agreement itself: until the guest replies, homes
+  are offered and nothing is booked. If the guest has accessibility needs that can't be confirmed, a human decides.
 - **FR-008**: If a home meets every rule except price, a human MUST decide whether to cover the difference. Airbnb may contribute, but doesn't promise to.
 - **FR-009**: If there is no comparable home, or the guest doesn't want one, the case MUST move to the refund route.
 
@@ -181,5 +187,5 @@ An agent can use only the tools listed for it. Everything else is refused.
 - This is an independent project, not an Airbnb product. Test tickets are invented and contain no real guest data.
 - The Lisbon Open Listings Export, 16 Nov 2026, has no data on type of space, beds, amenities or
   accessibility, so FR-007 covers what happens when they can't be checked.
-- The six booking tools are built in `server.py`. The agents themselves, ticket sorting and guest
-  messaging come later.
+- The six booking tools are built in `server.py`. The agent team is in
+  `team.py`. Sending messages to guests comes later.
