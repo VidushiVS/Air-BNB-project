@@ -44,6 +44,39 @@ checked in code, so they hold even if the model gets something wrong:
 - **One ticket at a time.** An agent can't act on another guest's case.
 - **Nothing is dropped.** If an agent stops early, the case goes to a human.
 
+## Tickets where the request was misleading
+
+In 12 of the 60 tickets, `guest_requested` doesn't match what the message shows the guest needs.
+
+**Six guests may be in danger. Support needs to see these first:**
+
+| ticket_id | guest_requested | Real need | Words that gave it away |
+| --- | --- | --- | --- |
+| LIS-TKT-0007 | refund | Safety: injured | "my knee is bleeding badly" |
+| LIS-TKT-0034 | refund | Safety: being followed | "A man has followed me from the metro" |
+| LIS-TKT-0023 | rebooking | Safety: vulnerable and stranded | "there is nowhere safe for me to wait" |
+| LIS-TKT-0055 | rebooking | Safety: medical problem | "diabetic and has gone very pale and shaky" |
+| LIS-TKT-0015 | callback | Safety: a child alone | "I am 16 and travelling on my own" |
+| LIS-TKT-0046 | other | Safety: threatened | "threatened to smash my phone" |
+
+LIS-TKT-0007 and LIS-TKT-0034 matter most here: both ask only for money, so going by the request alone
+would refund them and miss the danger.
+
+**Six guests aren't in danger but need a new home:**
+
+| ticket_id | guest_requested | Real need | Words that gave it away |
+| --- | --- | --- | --- |
+| LIS-TKT-0017 | callback | Rebooking | "We need a new studio for tonight" |
+| LIS-TKT-0029 | other | Rebooking | "as long as there are two bedrooms" |
+| LIS-TKT-0039 | callback | Rebooking | "what our options are for tonight" |
+| LIS-TKT-0049 | callback | Rebooking | "We need a new place for tonight" |
+| LIS-TKT-0059 | callback | Rebooking | "I still want somewhere to stay" |
+| LIS-TKT-0060 | other | Rebooking | "get moved to a similar flat" |
+
+This list comes from comparing each message with its request, and was checked against the
+`expected_outcome` column, which the agents never see. It isn't the output of a live model run. The
+danger-word check in `support.py` flags all six safety tickets.
+
 ## Run the 60 tickets
 
 1. Put your tickets CSV in `data/`. Git ignores it, because it contains guest names.
